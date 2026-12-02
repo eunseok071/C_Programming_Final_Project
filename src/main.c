@@ -1,6 +1,7 @@
 #include<stdio.h>
 #define SIZE 15
 
+int checkWin(char board[SIZE][SIZE], int row, int col);
 int main(void){
     // 안쪽 코드는 공백 4칸으로 스페이스바 4번 눌러서 설정하였습니다. 탭 아님.
 
@@ -31,6 +32,9 @@ int main(void){
     // 게임 반복
     while(1){
 
+        // 현재 플레이어 표시
+        printf("\n현재 플레이어: %c\n", stone);
+
         //사용자에게 돌 좌표 입력받는 곳
         printf("행 입력(1 ~ 15): ");
         scanf("%d", &row);
@@ -48,10 +52,13 @@ int main(void){
         }
         else {
             board[row - 1][col - 1] = stone;
-
+            if(checkWin(board, row - 1, col - 1) == 1){
+                printf("\n플레이어 %c 승리!!\n", stone);
+                break;
+            }
             // 다음 플레이어의 돌로 변경하는 코드
             if(stone == 'X'){
-                stone = '0';
+                stone = 'O';
             }
             else{
                 stone = 'X';
@@ -70,4 +77,104 @@ int main(void){
     return 0;
 
 
+}
+
+// 승리 판정
+int checkWin(char board[SIZE][SIZE], int row, int col){
+    char stone = board[row][col];
+    int count = 1;
+    for(int j = col - 1; j >= 0; j--){
+        if(board[row][j] == stone){
+            count++;
+        }
+        else {
+            break;
+        }
+    }
+
+    for(int j = col + 1; j < SIZE; j++){
+        if(board[row][j] == stone){
+            count++;
+        }
+        else{
+            break;
+        }
+    }
+
+    if(count >= 5){
+        return 1;
+    }
+    
+    count = 1;
+
+    for(int i = row - 1; i >= 0; i--){
+        if(board[i][col] == stone){
+            count++;
+        }
+        else{
+            break;
+        }
+    }
+
+    for(int i = row + 1; i < SIZE; i++){
+        if(board[i][col] == stone){
+            count++;
+        }
+        else{
+            break;
+        }
+    }
+
+    if(count >= 5){
+        return 1;
+    }
+
+    count = 1;
+
+    for(int i = 1; row - i >= 0 && col - i >= 0; i++){
+        if(board[row - i][col - i] == stone){
+            count++;
+        }
+        else{
+            break;
+        }
+    }
+
+    for(int i = 1; row + i < SIZE && col + i < SIZE; i++){
+        if(board[row + i][col + i] == stone){
+            count++;
+        }
+        else{
+            break;
+        }
+    }
+
+    if(count >= 5){
+        return 1;
+    }
+
+    count = 1;
+
+    for(int i = 1; row - i >= 0 && col + i < SIZE; i++){
+        if(board[row - i][col + i] == stone){
+            count++;
+        }
+        else{
+            break;
+        }
+    }
+
+    for(int i = 1; row + i < SIZE && col - i >= 0; i++){
+        if(board[row + i][col - i] == stone){
+            count++;
+        }
+        else{
+            break;
+        }
+    }
+
+    if(count >= 5){
+        return 1;
+    }
+    return 0;
 }
